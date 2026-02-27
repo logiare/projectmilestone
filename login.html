@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Kantor Imigrasi Nusantara</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card" id="loginForm">
+            <div class="auth-header">
+                <h2>Selamat Datang</h2>
+                <p>Silakan masuk atau daftar akun baru.</p>
+            </div>
+            <div class="auth-toggle">
+                <button class="active" onclick="switchForm('login')" id="loginBtn">Masuk</button>
+                <button onclick="switchForm('register')" id="registerBtn">Daftar</button>
+            </div>
+            
+            <form>
+                <div class="input-group-modern-auth">
+                    <input type="text" name="email" placeholder="Email atau Username Admin" required>
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                </div>
+                <div class="input-group-modern-auth">
+                    <input type="password" id="login-pass" placeholder="Password" required>
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <i class="fa-regular fa-eye toggle-pass" onclick="togglePassword('login-pass')"></i>
+                </div>
+                <a href="#" class="forgot-pass">Lupa Password?</a>
+                <button type="submit" class="btn-block">Masuk Sekarang</button>
+            </form>
+            <div class="back-home">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a>
+            </div>
+        </div>
+
+        <div class="auth-card hidden" id="registerForm">
+            <div class="auth-header">
+                <h2>Buat Akun</h2>
+                <p>Daftar untuk kemudahan layanan.</p>
+            </div>
+            <div class="auth-toggle">
+                <button onclick="switchForm('login')">Masuk</button>
+                <button class="active" onclick="switchForm('register')">Daftar</button>
+            </div>
+            
+            <form>
+                <div class="input-group-modern-auth">
+                    <input type="text" name="nama" placeholder="Nama Lengkap" required>
+                    <i class="fa-solid fa-user input-icon"></i>
+                </div>
+                <div class="input-group-modern-auth">
+                    <input type="email" name="email" placeholder="Email Anda" required>
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                </div>
+                <div class="input-group-modern-auth">
+                    <input type="password" id="reg-pass" placeholder="Buat Password" required>
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <i class="fa-regular fa-eye toggle-pass" onclick="togglePassword('reg-pass')"></i>
+                </div>
+                <button type="submit" class="btn-block">Daftar Sekarang</button>
+            </form>
+            <div class="back-home">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

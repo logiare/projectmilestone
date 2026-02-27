@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kantor Imigrasi Nusantara Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-passport"></i> Imigrasi<span>Digital</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                
+                <div id="user-menu-area" style="display: contents;">
+                    <li><a href="login.html" class="btn-login">Login</a></li>
+                </div>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pelayanan Imigrasi Cepat & Transparan</h1>
+            <p>Mengurus paspor dan izin tinggal kini lebih mudah, modern, dan profesional dengan sistem digital kami.</p>
+            <div class="hero-buttons">
+                <a href="#simulasi" class="btn btn-primary">Simulasi Biaya</a>
+                <a href="#quota-live" class="btn btn-outline">Cek Kuota</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="quota-live" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="live-indicator"></span> Monitoring Kuota Real-Time
+            </h2>
+            <p style="text-align: center; margin-bottom: 40px; color: #64748b;">Pantau ketersediaan slot antrean paspor untuk hari ini secara langsung.</p>
+            
+            <div class="quota-dashboard">
+                <div class="quota-monitor-card">
+                    <div class="quota-header">
+                        <h3>Paspor Biasa 48H</h3>
+                        <span class="badge-date" id="current-date">Hari Ini</span>
+                    </div>
+                    <div class="quota-body">
+                        <div class="number-display" id="quota-biasa">50</div>
+                        <p class="status-text">Slot Tersedia</p>
+                        <div class="progress-bg"><div class="progress-fill" id="bar-biasa" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="quota-monitor-card">
+                    <div class="quota-header">
+                        <h3>Paspor Elektronik</h3>
+                        <span class="badge-date">Hari Ini</span>
+                    </div>
+                    <div class="quota-body">
+                        <div class="number-display" id="quota-elektronik">35</div>
+                        <p class="status-text">Slot Tersedia</p>
+                        <div class="progress-bg"><div class="progress-fill" id="bar-elektronik" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="quota-monitor-card">
+                    <div class="quota-header">
+                        <h3>Layanan Prioritas</h3>
+                        <span class="badge-date">Lansia/Balita</span>
+                    </div>
+                    <div class="quota-body">
+                        <div class="number-display" id="quota-prioritas">15</div>
+                        <p class="status-text">Slot Tersedia</p>
+                        <div class="progress-bg"><div class="progress-fill" id="bar-prioritas" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulasi" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Simulasi Biaya Paspor</h2>
+            <p style="text-align: center; margin-bottom: 50px; color: #64748b;">Hitung estimasi biaya resmi pembuatan paspor Anda sesuai peraturan terbaru.</p>
+            
+            <div class="calculator-wrapper">
+                
+                <div class="calc-form">
+                    <div class="form-group-modern">
+                        <label class="input-label">Pilih Jenis Permohonan</label>
+                        <div class="select-wrapper">
+                            <select id="jenis_paspor" onchange="hitungTotal()">
+                                <option value="650000" data-type="normal">E-Paspor 5 Tahun (Rp 650.000)</option>
+                                <option value="950000" data-type="normal">E-Paspor 10 Tahun (Rp 950.000)</option>
+                                <option value="1000000" data-type="denda">Denda Paspor Hilang (Rp 1.000.000)</option>
+                                <option value="500000" data-type="denda">Denda Paspor Rusak (Rp 500.000)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group-modern">
+                        <label class="input-label" id="label-layanan-dinamis">Pilih Jenis Layanan</label>
+                        
+                        <div class="radio-group-modern" id="group-layanan">
+                            <label class="radio-card">
+                                <input type="radio" name="layanan" value="0" checked onchange="hitungTotal()">
+                                <div class="radio-content">
+                                    <div class="radio-icon"><i class="fa-regular fa-clock"></i></div>
+                                    <div class="radio-text">
+                                        <span class="radio-title">Reguler</span>
+                                        <span class="radio-desc">3-4 Hari Kerja</span>
+                                    </div>
+                                    <div class="radio-check"><i class="fa-solid fa-check-circle"></i></div>
+                                </div>
+                            </label>
+
+                            <label class="radio-card">
+                                <input type="radio" name="layanan" value="1000000" onchange="hitungTotal()">
+                                <div class="radio-content">
+                                    <div class="radio-icon"><i class="fa-solid fa-bolt"></i></div>
+                                    <div class="radio-text">
+                                        <span class="radio-title">Percepatan</span>
+                                        <span class="radio-desc">1 Hari (Same Day)</span>
+                                    </div>
+                                    <div class="radio-check"><i class="fa-solid fa-check-circle"></i></div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="radio-group-modern hidden" id="group-paspor-pengganti">
+                            <label class="radio-card">
+                                <input type="radio" name="paspor_pengganti" value="650000" checked onchange="hitungTotal()">
+                                <div class="radio-content">
+                                    <div class="radio-icon"><i class="fa-solid fa-id-card"></i></div>
+                                    <div class="radio-text">
+                                        <span class="radio-title">5 Tahun</span>
+                                        <span class="radio-desc">Rp 650.000</span>
+                                    </div>
+                                    <div class="radio-check"><i class="fa-solid fa-check-circle"></i></div>
+                                </div>
+                            </label>
+
+                            <label class="radio-card">
+                                <input type="radio" name="paspor_pengganti" value="950000" onchange="hitungTotal()">
+                                <div class="radio-content">
+                                    <div class="radio-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+                                    <div class="radio-text">
+                                        <span class="radio-title">10 Tahun</span>
+                                        <span class="radio-desc">Rp 950.000</span>
+                                    </div>
+                                    <div class="radio-check"><i class="fa-solid fa-check-circle"></i></div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <p class="note-text" id="note-layanan-dinamis"><i class="fa-solid fa-circle-info"></i> Layanan percepatan dikenakan biaya tambahan Rp 1.000.000.</p>
+                    </div>
+                </div>
+
+                <div class="calc-result">
+                    <div class="result-header">
+                        <h3>Estimasi Total Biaya</h3>
+                        <p>Total yang harus dibayarkan via Bank/Pos</p>
+                    </div>
+                    
+                    <div class="price-tag">
+                        <span class="currency">Rp</span>
+                        <span id="total-biaya">650.000</span>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <ul class="cost-details">
+                        <li>
+                            <span class="detail-label" id="label-detail-1">Biaya Buku Paspor</span>
+                            <span class="detail-value" id="val-detail-1">Rp 650.000</span>
+                        </li>
+                        <li>
+                            <span class="detail-label" id="label-detail-2">Biaya Layanan</span>
+                            <span class="detail-value" id="val-detail-2">Rp 0</span>
+                        </li>
+                    </ul>
+
+                    <button id="btn-daftar" class="btn-action" style="border: none; cursor: pointer; font-family: inherit; font-size: 1.1rem;">
+                        Daftar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Layanan Unggulan</h2>
+            <div class="grid-card">
+                <div class="card">
+                    <div class="icon-box"><i class="fa-solid fa-book-passport"></i></div>
+                    <h3>Paspor Baru</h3>
+                    <p>Pembuatan paspor elektronik & biasa dengan antrean online yang terintegrasi.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box"><i class="fa-solid fa-rotate"></i></div>
+                    <h3>Perpanjangan</h3>
+                    <p>Layanan prioritas penggantian paspor habis masa berlaku atau halaman penuh.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box"><i class="fa-solid fa-plane-departure"></i></div>
+                    <h3>Visa & Izin Tinggal</h3>
+                    <p>Pengurusan dokumen WNA dan izin tinggal terbatas (KITAS/KITAP).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Imigrasi Digital</h3>
+                <p>Membangun pelayanan publik kelas dunia yang humanis dan akuntabel.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Kontak Kami</h3>
+                <p style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-location-dot"></i> 
+                    Jl. Letnan Jendral Sutoyo No.122, Pontianak
+                </p>
+                <p>
+                    <i class="fa-solid fa-envelope"></i> 
+                    infokim.kanimptk@gmail.com
+                </p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Kantor Imigrasi Nusantara Digital. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

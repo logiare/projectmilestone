@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - Imigrasi Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo"><i class="fa-solid fa-passport"></i> Imigrasi<span>Digital</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Layanan</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="contact.html" class="active">Kontak</a></li>
+                
+                <div id="user-menu-area" style="display: contents;">
+                    <li><a href="login.html" class="btn-login">Login</a></li>
+                </div>
+            </ul>
+            <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Hubungi Kami</h1>
+        <p>Kami siap membantu menjawab pertanyaan Anda.</p>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="contact-wrapper">
+                
+                <div class="contact-form">
+                    <h3>Kirim Pesan</h3>
+                    <form id="contactForm">
+                        <div class="input-group-modern">
+                            <label>Nama Lengkap</label>
+                            <input type="text" name="nama" id="contact-nama" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="input-group-modern">
+                            <label>Email</label>
+                            <input type="email" name="email" id="contact-email" placeholder="email@contoh.com" required>
+                        </div>
+                        <div class="input-group-modern">
+                            <label>Pesan</label>
+                            <textarea name="pesan" id="contact-pesan" rows="4" placeholder="Tulis pesan..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%">Kirim Sekarang</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Info Kantor</h3>
+                    <ul class="info-list">
+                        <li><i class="fa-solid fa-location-dot"></i> Jl. Letnan Jendral Sutoyo No.122, Pontianak</li>
+                        <li><i class="fa-solid fa-phone"></i> (021) 555-0123</li>
+                        <li><i class="fa-solid fa-envelope"></i> infokim.kanimptk@gmail.com </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container copyright">
+            <p>&copy; 2026 Kantor Imigrasi Nusantara Digital.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
